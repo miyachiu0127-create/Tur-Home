@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>龜途 Tur-Home｜慢活香氛與天然織品</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: 思源黑體 (Noto Sans TC) + 手寫草寫字體 (Alex Brush) + 襯線書法感字體 (Noto Serif TC) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: {
+              bg: '#F2E4C9',      // 主背景暖沙米色
+              card: '#FDF4DC',    // 卡片奶油米白色
+              tab: '#F2E4C9',     // 標籤切角背景色（與主背景融合）
+              border: '#C7B28E',  // 卡片內框暖棕線條
+              shadow: '#D4BE98',  // 卡片左下方偏移陰影
+              logo: '#9E9683',    // 龜途 Logo 莫蘭迪暖灰棕
+              ink: '#1A1A1A',     // 線條海龜與主要文字深墨色
+            },
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+            script: ['"Alex Brush"', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* 自訂全域與微動畫樣式 */
+    body {
+      background-color: #F2E4C9;
+      color: #1A1A1A;
+      font-family: 'Noto Sans TC', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 1. 海龜悠游漂浮動畫 (Swim Motion) */
+    @keyframes turtleSwimUpper {
+      0%, 100% {
+        transform: translate(0px, 0px) rotate(0deg);
+      }
+      50% {
+        transform: translate(-10px, -8px) rotate(-2.5deg);
+      }
+    }
+
+    @keyframes turtleSwimLower {
+      0%, 100% {
+        transform: translate(0px, 0px) rotate(0deg);
+      }
+      50% {
+        transform: translate(9px, -7px) rotate(2.5deg);
+      }
+    }
+
+    /* 鰭肢輕微划水擺動 */
+    @keyframes flipperWave {
+      0%, 100% {
+        transform: rotate(0deg);
+      }
+      50% {
+        transform: rotate(6deg);
+      }
+    }
+
+    .animate-turtle-upper {
+      animation: turtleSwimUpper 5.5s ease-in-out infinite;
+    }
+
+    .animate-turtle-lower {
+      animation: turtleSwimLower 6.2s ease-in-out infinite;
+      animation-delay: 0.6s;
+    }
+
+    /* 2. 花朵微風輕輕搖曳 */
+    @keyframes gentleBreeze {
+      0%, 100% {
+        transform: translateX(0) scale(1);
+      }
+      50% {
+        transform: translateX(3px) scale(1.03);
+      }
+    }
+
+    @keyframes sparkleTwinkle {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.45;
+        transform: scale(0.85);
+      }
+    }
+
+    .icon-breeze {
+      animation: gentleBreeze 4s ease-in-out infinite;
+    }
+
+    .icon-sparkle {
+      animation: sparkleTwinkle 3s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    /* 3. Logo 點擊水波紋擴散動畫 */
+    @keyframes rippleExpand {
+      0% {
+        transform: scale(0.85);
+        opacity: 0.75;
+      }
+      100% {
+        transform: scale(1.35);
+        opacity: 0;
+      }
+    }
+
+    .logo-ripple {
+      animation: rippleExpand 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* 4. 特色卡片專屬設計：雙層邊框 + 左下角偏移實心陰影 + 右上角切角標籤 */
+    .tur-card-wrapper {
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    /* 左下角偏移實心陰影塊 */
+    .tur-card-shadow {
+      position: absolute;
+      top: 10px;
+      left: -10px;
+      right: 10px;
+      bottom: -10px;
+      background-color: #D4BE98;
+      border-radius: 26px;
+      z-index: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
+    }
+
+    /* 卡片本體 (奶油米色外層) */
+    .tur-card-body {
+      position: relative;
+      z-index: 1;
+      background-color: #FDF4DC;
+      border-radius: 24px;
+      padding: 10px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 卡片內部細線框 */
+    .tur-card-inner-frame {
+      border: 2.5px solid #C7B28E;
+      border-radius: 18px;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.25rem 1.5rem 1.75rem 1.5rem;
+      transition: border-color 0.3s ease;
+    }
+
+    /* 右上角切角標籤 (與主背景同色 #F2E4C9 覆蓋外框右上角) */
+    .tur-card-tab {
+      position: absolute;
+      top: -4px;
+      right: -2px;
+      z-index: 2;
+      background-color: #F2E4C9;
+      padding: 0.55rem 1.35rem 0.65rem 1.45rem;
+      border-bottom-left-radius: 20px;
+      font-size: 1.25rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: #1A1A1A;
+      transition: color 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Hover & Active 互動反饋 */
+    .tur-card-wrapper:hover .tur-card-body {
+      transform: translate(3px, -5px);
+    }
+
+    .tur-card-wrapper:hover .tur-card-shadow {
+      transform: translate(-3px, 4px);
+      background-color: #C7B28E;
+    }
+
+    .tur-card-wrapper:hover .tur-card-inner-frame {
+      border-color: #9E9683;
+    }
+
+    .tur-card-wrapper:hover .card-svg-icon {
+      transform: scale(1.06);
+    }
+
+    .tur-card-wrapper:active .tur-card-body {
+      transform: translate(0px, -1px) scale(0.99);
+    }
+
+    .card-svg-icon {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Modal 彈窗過渡動畫 */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      transform: translateY(20px) scale(0.96);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.active .modal-panel {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col justify-between selection:bg-[#C7B28E]/40">
+  <!-- 主容器：限制最大寬度並保持畫面呼吸感 -->
+  <main class="w-full max-w-[1200px] mx-auto px-5 sm:px-8 md:px-12 pt-6 sm:pt-10 pb-14 sm:pb-16 flex-1 flex flex-col justify-between gap-10 md:gap-12">
+    
+    <!-- ================= TOP SECTION: 品牌 Logo 與悠游海龜商品簡介 ================= -->
+    <section class="w-full grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-4">
+      
+      <!-- 左側：龜途 Tur-Home 雙線條海龜標誌 (佔 5 欄) -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-start">
+        <button
+          id="brandLogoBtn"
+          type="button"
+          aria-label="龜途 Tur-Home 品牌標誌，點擊互動"
+          class="group relative focus:outline-none cursor-pointer transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] p-2 rounded-full"
+        >
+          <!-- 點擊水波紋容器 -->
+          <span id="rippleContainer" class="absolute inset-0 pointer-events-none flex items-center justify-center"></span>
+
+          <!-- 客製化手繪雙線條海龜 Logo SVG -->
+          <svg
+            class="w-[230px] sm:w-[270px] md:w-[295px] h-auto text-[#9E9683] transition-colors duration-300 group-hover:text-[#877E6B]"
+            viewBox="0 0 320 380"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <!-- 海龜頭部 (雙層線條) -->
+            <path
+              d="M135 66 C133 34, 146 14, 160 14 C174 14, 187 34, 185 66"
+              stroke="currentColor"
+              stroke-width="3.2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M142 65 C141 40, 150 23, 160 23 C170 23, 179 40, 178 65"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+            />
+
+            <!-- 左前鰭 (雙層線條) -->
+            <path
+              d="M112 82 C85 55, 42 75, 34 132 C32 146, 42 152, 54 144 C66 135, 76 122, 92 122"
+              stroke="currentColor"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M107 90 C85 69, 51 85, 44 130 C43 138, 49 141, 56 135 C67 126, 76 113, 91 113"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <!-- 右前鰭 (雙層線條) -->
+            <path
+              d="M208 82 C235 55, 278 75, 286 132 C288 146, 278 152, 266 144 C254 135, 244 122, 228 122"
+              stroke="currentColor"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M213 90 C235 69, 269 85, 276 130 C277 138, 271 141, 264 135 C253 126, 244 113, 229 113"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <!-- 左後鰭 (雙層線條) -->
+            <path
+              d="M90 250 C68 278, 62 325, 82 335 C96 342, 114 322, 124 302"
+              stroke="currentColor"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M95 258 C78 281, 73 317, 87 325 C97 330, 110 315, 118 298"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <!-- 右後鰭 (雙層線條) -->
+            <path
+              d="M230 250 C252 278, 258 325, 238 335 C224 342, 206 322, 196 302"
+              stroke="currentColor"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M225 258 C242 281, 247 317, 233 325 C223 330, 210 315, 202 298"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <!-- 小尾巴 (雙層線條) -->
+            <path
+              d="M150 316 L160 338 L170 316"
+              stroke="currentColor"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M155 315 L160 327 L165 315"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <!-- 龜殼外輪廓 -->
+            <path
+              d="M160 64 C216 64, 246 115, 246 188 C246 258, 212 315, 160 317 C108 315, 74 258, 74 188 C74 115, 104 64, 160 64 Z"
+              stroke="currentColor"
+              stroke-width="3.2"
+              fill="#F2E4C9"
+            />
+            <!-- 龜殼內輪廓 -->
+            <path
+              d="M160 74 C209 74, 236 121, 236 188 C236 251, 205 304, 160 306 C115 304, 84 251, 84 188 C84 121, 111 74, 160 74 Z"
+              stroke="currentColor"
+              stroke-width="2.8"
+            />
+
+            <!-- 龜殼內文字：「龜」 -->
+            <text
+              x="160"
+              y="152"
+              text-anchor="middle"
+              fill="currentColor"
+              font-family="'Noto Serif TC', serif"
+              font-size="62"
+              font-weight="500"
+              letter-spacing="2"
+            >
+              龜
+            </text>
+
+            <!-- 龜殼內草寫英文：「Tur-Home」 -->
+            <text
+              x="160"
+              y="188"
+              text-anchor="middle"
+              fill="currentColor"
+              font-family="'Alex Brush', cursive"
+              font-size="30"
+              letter-spacing="0.5"
+            >
+              Tur-Home
+            </text>
+
+            <!-- 龜殼內文字：「途」 -->
+            <text
+              x="160"
+              y="262"
+              text-anchor="middle"
+              fill="currentColor"
+              font-family="'Noto Serif TC', serif"
+              font-size="62"
+              font-weight="500"
+              letter-spacing="2"
+            >
+              途
+            </text>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 右側：兩隻悠游線條海龜 + 「商品簡介」可點擊按鈕 (佔 7 欄) -->
+      <div class="lg:col-span-7 relative flex flex-col sm:flex-row items-center justify-center lg:justify-end min-h-[290px] sm:min-h-[340px]">
+        
+        <!-- 兩隻海龜插畫舞台 -->
+        <div class="relative w-full max-w-[540px] h-[300px] sm:h-[340px] flex items-center justify-center">
+          
+          <!-- 下方小海龜 (向右上游) -->
+          <div
+            onclick="openModal('product')"
+            role="button"
+            tabindex="0"
+            aria-label="點擊查看商品簡介"
+            class="animate-turtle-lower absolute left-[6%] sm:left-[10%] bottom-[4%] sm:bottom-[6%] cursor-pointer group transition-transform duration-300 hover:scale-105"
+          >
+            <svg
+              class="w-[175px] sm:w-[205px] h-auto text-[#1A1A1A]"
+              viewBox="0 0 220 230"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g transform="rotate(24 110 115)">
+                <!-- 頭部 -->
+                <path
+                  d="M92 52 C90 26, 102 14, 114 14 C126 14, 136 28, 132 54"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  fill="#F2E4C9"
+                />
+                <!-- 眼睛與微笑小嘴 -->
+                <circle cx="122" cy="30" r="4.5" fill="currentColor" />
+                <path d="M126 20 C122 22, 122 26, 127 27" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+
+                <!-- 左前鰭 -->
+                <path
+                  d="M66 78 C36 74, 24 94, 34 104 C42 110, 56 102, 64 96"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  fill="#F2E4C9"
+                />
+                <!-- 右前鰭 -->
+                <path
+                  d="M154 80 C184 82, 198 106, 186 116 C178 122, 162 112, 154 104"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  fill="#F2E4C9"
+                />
+                <!-- 左後鰭 -->
+                <path
+                  d="M72 152 C54 168, 56 188, 68 188 C78 188, 86 174, 88 164"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  fill="#F2E4C9"
+                />
+                <!-- 右後鰭 -->
+                <path
+                  d="M148 152 C164 170, 160 192, 146 192 C136 192, 130 176, 128 164"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  fill="#F2E4C9"
+                />
+                <!-- 尾巴 -->
+                <path
+                  d="M104 174 L108 189 L115 174"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linejoin="round"
+                  fill="#F2E4C9"
+                />
+
+                <!-- 龜殼外圈 -->
+                <ellipse
+                  cx="110"
+                  cy="115"
+                  rx="54"
+                  ry="61"
+                  stroke="currentColor"
+                  stroke-width="2.6"
+                  fill="#F2E4C9"
+                />
+                <!-- 龜殼內圈 -->
+                <ellipse
+                  cx="110"
+                  cy="115"
+                  rx="47"
+                  ry="54"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                />
+                <!-- 龜殼幾何六角紋路 -->
+                <polygon
+                  points="110,83 132,96 132,126 110,139 88,126 88,96"
+                  stroke="currentColor"
+                  stroke-width="2.1"
+                  stroke-linejoin="round"
+                />
+                <line x1="110" y1="61" x2="110" y2="83" stroke="currentColor" stroke-width="2.1" />
+                <line x1="132" y1="96" x2="154" y2="88" stroke="currentColor" stroke-width="2.1" />
+                <line x1="132" y1="126" x2="152" y2="138" stroke="currentColor" stroke-width="2.1" />
+                <line x1="110" y1="139" x2="110" y2="169" stroke="currentColor" stroke-width="2.1" />
+                <line x1="88" y1="126" x2="68" y2="138" stroke="currentColor" stroke-width="2.1" />
+                <line x1="88" y1="96" x2="66" y2="88" stroke="currentColor" stroke-width="2.1" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- 上方小海龜 (向左上游，與下方海龜相望) -->
+          <div
+            onclick="openModal('product')"
+            role="button"
+            tabindex="0"
+            aria-label="點擊查看商品簡介"
+            class="animate-turtle-upper absolute right-[12%] sm:right-[18%] top-[0%] sm:top-[2%] cursor-pointer group transition-transform duration-300 hover:scale-105"
+          >
+            <svg
+              class="w-[175px] sm:w-[205px] h-auto text-[#1A1A1A]"
+              viewBox="0 0 220 230"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g transform="rotate(-54 110 115)">
+                <!-- 頭部 -->
+                <path
+                  d="M90 54 C88 26, 100 14, 112 14 C124 14, 134 28, 130 54"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  fill="#F2E4C9"
+                />
+                <!-- 眼睛與微笑 -->
+                <circle cx="99" cy="31" r="4.5" fill="currentColor" />
+                <path d="M94 21 C99 23, 99 27, 93 28" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+
+                <!-- 左前鰭 -->
+                <path
+                  d="M64 80 C34 82, 20 106, 32 116 C40 122, 56 112, 64 104"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  fill="#F2E4C9"
+                />
+                <!-- 右前鰭 -->
+                <path
+                  d="M154 78 C184 74, 196 94, 186 104 C178 110, 164 102, 156 96"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  fill="#F2E4C9"
+                />
+                <!-- 左後鰭 -->
+                <path
+                  d="M72 152 C56 170, 60 192, 74 192 C84 192, 90 176, 92 164"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  fill="#F2E4C9"
+                />
+                <!-- 右後鰭 -->
+                <path
+                  d="M148 152 C166 168, 164 188, 152 188 C142 188, 134 174, 132 164"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  fill="#F2E4C9"
+                />
+                <!-- 尾巴 -->
+                <path
+                  d="M105 174 L111 189 L116 174"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linejoin="round"
+                  fill="#F2E4C9"
+                />
+
+                <!-- 龜殼外圈 -->
+                <ellipse
+                  cx="110"
+                  cy="115"
+                  rx="54"
+                  ry="61"
+                  stroke="currentColor"
+                  stroke-width="2.6"
+                  fill="#F2E4C9"
+                />
+                <!-- 龜殼內圈 -->
+                <ellipse
+                  cx="110"
+                  cy="115"
+                  rx="47"
+                  ry="54"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                />
+                <!-- 龜殼幾何六角紋路 -->
+                <polygon
+                  points="110,83 132,96 132,126 110,139 88,126 88,96"
+                  stroke="currentColor"
+                  stroke-width="2.1"
+                  stroke-linejoin="round"
+                />
+                <line x1="110" y1="61" x2="110" y2="83" stroke="currentColor" stroke-width="2.1" />
+                <line x1="132" y1="96" x2="154" y2="88" stroke="currentColor" stroke-width="2.1" />
+                <line x1="132" y1="126" x2="152" y2="138" stroke="currentColor" stroke-width="2.1" />
+                <line x1="110" y1="139" x2="110" y2="169" stroke="currentColor" stroke-width="2.1" />
+                <line x1="88" y1="126" x2="68" y2="138" stroke="currentColor" stroke-width="2.1" />
+                <line x1="88" y1="96" x2="66" y2="88" stroke="currentColor" stroke-width="2.1" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- 「商品簡介」可點擊按鈕 (對應設計稿上方海龜右下方位置) -->
+          <button
+            id="productIntroBtn"
+            type="button"
+            onclick="openModal('product')"
+            class="group absolute right-[2%] sm:right-[1%] bottom-[22%] sm:bottom-[26%] z-10 px-4 py-2.5 rounded-full transition-all duration-300 hover:bg-[#FDF4DC]/80 hover:shadow-sm active:scale-95 cursor-pointer flex items-center gap-1.5"
+          >
+            <span class="text-xl sm:text-2xl font-normal tracking-widest text-[#1A1A1A] border-b border-transparent group-hover:border-[#9E9683] pb-0.5 transition-all">
+              商品簡介
+            </span>
+            <svg
+              class="w-4 h-4 text-[#9E9683] opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= BOTTOM SECTION: 三大特色互動卡片 ================= -->
+    <section
+      aria-label="品牌核心介紹導覽"
+      class="w-full grid grid-cols-1 md:grid-cols-3 gap-9 md:gap-8 lg:gap-11 pt-2 pl-2"
+    >
+      <!-- 卡片 1：香調介紹 -->
+      <article
+        role="button"
+        tabindex="0"
+        onclick="openModal('fragrance')"
+        onkeydown="if(event.key==='Enter'||event.key===' ') openModal('fragrance')"
+        class="tur-card-wrapper h-[225px] sm:h-[245px] focus:outline-none"
+      >
+        <!-- 左下偏移陰影 -->
+        <div class="tur-card-shadow"></div>
+
+        <!-- 奶油色主卡片 -->
+        <div class="tur-card-body h-full">
+          <!-- 內部暖棕細線框 -->
+          <div class="tur-card-inner-frame">
+            <!-- 花朵與微風星芒線條圖示 -->
+            <svg
+              class="card-svg-icon w-[135px] sm:w-[148px] h-auto text-[#C7B28E]"
+              viewBox="0 0 180 160"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <!-- 左上角四芒星閃爍 -->
+              <path
+                class="icon-sparkle"
+                d="M36 16 Q38 28 48 30 Q38 32 36 44 Q34 32 24 30 Q34 28 36 16 Z"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linejoin="round"
+              />
+              <!-- 右上角小螺旋風紋 -->
+              <path
+                d="M126 56 C134 50, 142 42, 138 38 C134 35, 130 42, 136 45 C142 48, 150 42, 153 38"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+              <!-- 八瓣小花朵 -->
+              <g transform="translate(74, 58)">
+                <!-- 花瓣 -->
+                <ellipse cx="0" cy="-21" rx="7" ry="12" stroke="currentColor" stroke-width="2.3" fill="#FDF4DC" />
+                <ellipse cx="15" cy="-15" rx="7" ry="12" transform="rotate(45 15 -15)" stroke="currentColor" stroke-width="2.3" fill="#FDF4DC" />
+                <ellipse cx="21" cy="0" rx="7" ry="12" transform="rotate(90 21 0)" stroke="currentColor" stroke-width="2.3" fill="#FDF4DC" />
+                <ellipse cx="15" cy="15" rx="7" ry="12" transform="rotate(135 15 15)" stroke="currentColor" stroke-width="2.3" fill="#FDF4DC" />
+                <ellipse cx="0" cy="21" rx="7" ry="12" stroke="currentColor" stroke-width="2.3" fill="#FDF4DC" />
+                <ellipse cx="-15" cy="15" rx="7" ry="12" transform="rotate(45 -15 15)" stroke="currentColor" stroke-width="2.3" fill="#FDF4DC" />
+                <ellipse cx="-21" cy="0" rx="7" ry="12" transform="rotate(90 -21 0)" stroke="currentColor" stroke-width="2.3" fill="#FDF4DC" />
+                <ellipse cx="-15" cy="-15" rx="7" ry="12" transform="rotate(135 -15 -15)" stroke="currentColor" stroke-width="2.3" fill="#FDF4DC" />
+                <!-- 花蕊 -->
+                <circle cx="0" cy="0" r="10.5" stroke="currentColor" stroke-width="2.5" fill="#FDF4DC" />
+              </g>
+              <!-- 微風線條 -->
+              <g class="icon-breeze">
+                <path
+                  d="M42 98 L112 98 C126 98, 134 88, 130 78 C127 70, 115 70, 113 79"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M42 110 L146 110 C158 110, 164 101, 160 93 C157 86, 146 87, 145 95"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M42 122 L96 122 C107 122, 113 130, 109 138 C106 144, 96 143, 95 136"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+              </g>
+              <!-- 右下角四芒星閃爍 -->
+              <path
+                class="icon-sparkle"
+                style="animation-delay: 1.2s"
+                d="M134 120 Q135.5 129 143 130.5 Q135.5 132 134 141 Q132.5 132 125 130.5 Q132.5 129 134 120 Z"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <!-- 右上角切角標籤 -->
+        <div class="tur-card-tab">
+          香調介紹
+        </div>
+      </article>
+
+      <!-- 卡片 2：布料介紹 -->
+      <article
+        role="button"
+        tabindex="0"
+        onclick="openModal('fabric')"
+        onkeydown="if(event.key==='Enter'||event.key===' ') openModal('fabric')"
+        class="tur-card-wrapper h-[225px] sm:h-[245px] focus:outline-none"
+      >
+        <!-- 左下偏移陰影 -->
+        <div class="tur-card-shadow"></div>
+
+        <!-- 奶油色主卡片 -->
+        <div class="tur-card-body h-full">
+          <!-- 內部暖棕細線框 -->
+          <div class="tur-card-inner-frame">
+            <!-- 三層摺疊柔順布料線條圖示 -->
+            <svg
+              class="card-svg-icon w-[165px] sm:w-[180px] h-auto text-[#C7B28E]"
+              viewBox="0 0 210 150"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <!-- 第一層 (最上方立體摺疊毛巾/織品) -->
+              <path
+                d="M42 40 C48 28, 56 24, 68 24 L142 24 C154 24, 162 28, 168 40 L177 62 C180 71, 174 80, 164 80 L46 80 C36 80, 30 71, 33 62 L42 40 Z"
+                stroke="currentColor"
+                stroke-width="2.8"
+                stroke-linejoin="round"
+                fill="#FDF4DC"
+              />
+              <!-- 第一層內部摺痕 -->
+              <path
+                d="M164 60 L48 60 C41 60, 41 70, 48 70 L164 70"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+
+              <!-- 第二層 (中間實心暖棕對比層) -->
+              <rect
+                x="33"
+                y="80"
+                width="144"
+                height="23"
+                rx="11.5"
+                fill="currentColor"
+                stroke="currentColor"
+                stroke-width="2.5"
+              />
+              <!-- 第二層內部米白摺痕線 -->
+              <path
+                d="M163 87 L48 87 C42 87, 42 95, 48 95 L163 95"
+                stroke="#FDF4DC"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+
+              <!-- 第三層 (最下方線條織品層) -->
+              <rect
+                x="33"
+                y="103"
+                width="144"
+                height="23"
+                rx="11.5"
+                fill="#FDF4DC"
+                stroke="currentColor"
+                stroke-width="2.8"
+              />
+              <!-- 第三層內部摺痕 -->
+              <path
+                d="M163 110 L48 110 C42 110, 42 118, 48 118 L163 118"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <!-- 右上角切角標籤 -->
+        <div class="tur-card-tab">
+          布料介紹
+        </div>
+      </article>
+
+      <!-- 卡片 3：品牌介紹 -->
+      <article
+        role="button"
+        tabindex="0"
+        onclick="openModal('brand')"
+        onkeydown="if(event.key==='Enter'||event.key===' ') openModal('brand')"
+        class="tur-card-wrapper h-[225px] sm:h-[245px] focus:outline-none"
+      >
+        <!-- 左下偏移陰影 -->
+        <div class="tur-card-shadow"></div>
+
+        <!-- 奶油色主卡片 -->
+        <div class="tur-card-body h-full">
+          <!-- 內部暖棕細線框 -->
+          <div class="tur-card-inner-frame">
+            <!-- 雙手溫暖緊握線條圖示 -->
+            <svg
+              class="card-svg-icon w-[165px] sm:w-[180px] h-auto text-[#C7B28E]"
+              viewBox="0 0 210 150"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <!-- 左側袖口 -->
+              <path
+                d="M28 84 L55 44 L68 53 L41 93 Z"
+                stroke="currentColor"
+                stroke-width="2.7"
+                stroke-linejoin="round"
+                fill="#FDF4DC"
+              />
+              <!-- 右側袖口 -->
+              <path
+                d="M182 84 L155 44 L142 53 L169 93 Z"
+                stroke="currentColor"
+                stroke-width="2.7"
+                stroke-linejoin="round"
+                fill="#FDF4DC"
+              />
+
+              <!-- 左手背與連接 -->
+              <path
+                d="M64 59 L86 70"
+                stroke="currentColor"
+                stroke-width="2.7"
+                stroke-linecap="round"
+              />
+              <path
+                d="M47 86 L61 96"
+                stroke="currentColor"
+                stroke-width="2.7"
+                stroke-linecap="round"
+              />
+
+              <!-- 右手主體與手指環抱 -->
+              <path
+                d="M146 59 L126 68 C114 62, 102 62, 92 67 L76 77 C70 81, 72 89, 80 89 C87 89, 95 82, 101 79 L112 79 L144 102 C150 107, 144 117, 136 113 L114 98"
+                stroke="currentColor"
+                stroke-width="2.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <!-- 右手其餘三指指節 -->
+              <path
+                d="M136 113 C141 118, 134 127, 126 122 L106 108"
+                stroke="currentColor"
+                stroke-width="2.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M126 122 C130 128, 122 136, 114 130 L98 119"
+                stroke="currentColor"
+                stroke-width="2.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M114 130 C116 136, 108 141, 101 136 L92 129"
+                stroke="currentColor"
+                stroke-width="2.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+
+              <!-- 右手腕連接 -->
+              <path
+                d="M163 86 L146 98"
+                stroke="currentColor"
+                stroke-width="2.7"
+                stroke-linecap="round"
+              />
+
+              <!-- 左手四根指頭扣住下方 -->
+              <rect
+                x="53"
+                y="95"
+                width="13"
+                height="24"
+                rx="6.5"
+                transform="rotate(34 53 95)"
+                fill="#FDF4DC"
+                stroke="currentColor"
+                stroke-width="2.6"
+              />
+              <rect
+                x="63"
+                y="102"
+                width="13"
+                height="25"
+                rx="6.5"
+                transform="rotate(34 63 102)"
+                fill="#FDF4DC"
+                stroke="currentColor"
+                stroke-width="2.6"
+              />
+              <rect
+                x="74"
+                y="109"
+                width="13"
+                height="24"
+                rx="6.5"
+                transform="rotate(34 74 109)"
+                fill="#FDF4DC"
+                stroke="currentColor"
+                stroke-width="2.6"
+              />
+              <rect
+                x="85"
+                y="117"
+                width="12"
+                height="21"
+                rx="6"
+                transform="rotate(34 85 117)"
+                fill="#FDF4DC"
+                stroke="currentColor"
+                stroke-width="2.6"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <!-- 右上角切角標籤 -->
+        <div class="tur-card-tab">
+          品牌介紹
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- ================= 互動內容詳細檢視彈窗 (Modal Drawer) ================= -->
+  <div
+    id="detailModal"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    class="modal-backdrop fixed inset-0 z-50 bg-[#1A1A1A]/35 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6"
+  >
+    <div
+      class="modal-panel relative w-full max-w-[640px] bg-[#FDF4DC] border-[3px] border-[#C7B28E] rounded-[28px] shadow-[ -8px_10px_0px_#D4BE98 ] p-6 sm:p-9 text-[#1A1A1A]"
+    >
+      <!-- 右上角關閉按鈕 -->
+      <button
+        type="button"
+        onclick="closeModal()"
+        aria-label="關閉視窗"
+        class="absolute top-5 right-5 w-10 h-10 rounded-full bg-[#F2E4C9] hover:bg-[#C7B28E] hover:text-white text-[#1A1A1A] flex items-center justify-center transition-colors duration-200 cursor-pointer"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- 標籤徽章 -->
+      <div class="inline-block px-3.5 py-1 rounded-full bg-[#F2E4C9] border border-[#C7B28E] text-xs sm:text-sm tracking-widest text-[#877E6B] mb-3">
+        龜途 TUR-HOME
+      </div>
+
+      <!-- 動態標題 -->
+      <h2 id="modalTitle" class="text-2xl sm:text-3xl font-medium tracking-wider text-[#1A1A1A] mb-2">
+        標題載入中
+      </h2>
+      <p id="modalSubtitle" class="text-sm sm:text-base text-[#877E6B] mb-6">
+        副標題說明
+      </p>
+
+      <!-- 分隔線 -->
+      <div class="w-full h-[1.5px] bg-[#C7B28E]/50 mb-6"></div>
+
+      <!-- 動態內文區 -->
+      <div id="modalBody" class="space-y-4 text-sm sm:text-base leading-relaxed text-[#2E2B25]">
+      </div>
+
+      <!-- 底部快速切換導覽列 -->
+      <div class="mt-8 pt-5 border-t border-[#C7B28E]/40 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onclick="openModal('product')"
+            data-tab="product"
+            class="modal-nav-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm border border-[#C7B28E] transition-colors cursor-pointer"
+          >
+            商品簡介
+          </button>
+          <button
+            type="button"
+            onclick="openModal('fragrance')"
+            data-tab="fragrance"
+            class="modal-nav-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm border border-[#C7B28E] transition-colors cursor-pointer"
+          >
+            香調介紹
+          </button>
+          <button
+            type="button"
+            onclick="openModal('fabric')"
+            data-tab="fabric"
+            class="modal-nav-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm border border-[#C7B28E] transition-colors cursor-pointer"
+          >
+            布料介紹
+          </button>
+          <button
+            type="button"
+            onclick="openModal('brand')"
+            data-tab="brand"
+            class="modal-nav-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm border border-[#C7B28E] transition-colors cursor-pointer"
+          >
+            品牌介紹
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onclick="closeModal()"
+          class="px-5 py-1.5 rounded-full bg-[#9E9683] hover:bg-[#877E6B] text-white text-xs sm:text-sm tracking-wider transition-colors cursor-pointer"
+        >
+          返回首頁
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量級底部提示 Toast -->
+  <div
+    id="toastMessage"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 px-5 py-2.5 rounded-full bg-[#9E9683] text-[#FDF4DC] text-sm tracking-wider shadow-md opacity-0 pointer-events-none transition-all duration-300 translate-y-3"
+  >
+    歡迎來到 龜途 Tur-Home 的慢活日常
+  </div>
+
+  <!-- ================= JavaScript 互動控制 ================= -->
+  <script>
+    // 各區塊內容資料庫 (方便後續替換為真實文案)
+    const CONTENT_DATA = {
+      product: {
+        title: '商品簡介｜海風與織物的日常伴侶',
+        subtitle: '如海龜般從容前行，為居家空間注入自然安定的氣息',
+        html: `
+          <p>
+            <strong>「龜途 Tur-Home」</strong>將天然植萃香氛與親膚有機織品結合，打造一系列適合日常陪伴的療癒生活選物。
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+            <div class="p-4 rounded-2xl bg-[#F2E4C9]/70 border border-[#C7B28E]/60">
+              <div class="font-medium text-[#1A1A1A] mb-1">🌿 漫步海岸・香氛織品噴霧</div>
+              <p class="text-xs sm:text-sm text-[#5C5549]">專為寢具與衣物設計，溫和植萃配方，輕噴即可帶來如沐海風的清新放鬆感。</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#F2E4C9]/70 border border-[#C7B28E]/60">
+              <div class="font-medium text-[#1A1A1A] mb-1">🧺 雲朵浪花・有機棉居家巾組</div>
+              <p class="text-xs sm:text-sm text-[#5C5549]">採用無漂白原色長絨棉織造，厚實蓬鬆、吸水透氣，溫柔呵護每一寸肌膚。</p>
+            </div>
+          </div>
+        `,
+      },
+      fragrance: {
+        title: '香調介紹｜晨光花語與微風氣息',
+        subtitle: '不張揚的純淨層次，讓呼吸隨自然節奏慢下來',
+        html: `
+          <p>
+            我們捨棄濃厚的人工香精，以台灣山林與海岸植物為靈感，調配出柔和耐聞的療癒香調層次：
+          </p>
+          <ul class="space-y-2.5 pt-1">
+            <li class="flex items-start gap-2.5 p-3 rounded-xl bg-[#F2E4C9]/60">
+              <span class="font-medium text-[#877E6B] shrink-0">前調｜</span>
+              <span>佛手柑、海鹽微風、青檸葉 —— 清爽透亮，如同清晨推開窗戶的第一口空氣。</span>
+            </li>
+            <li class="flex items-start gap-2.5 p-3 rounded-xl bg-[#F2E4C9]/60">
+              <span class="font-medium text-[#877E6B] shrink-0">中調｜</span>
+              <span>白茶花、野生洋甘菊、薰衣草 —— 溫潤舒緩的花草氣息，安撫整日的疲憊思緒。</span>
+            </li>
+            <li class="flex items-start gap-2.5 p-3 rounded-xl bg-[#F2E4C9]/60">
+              <span class="font-medium text-[#877E6B] shrink-0">後調｜</span>
+              <span>台灣肖楠、雪松、白麝香 —— 沉穩木質尾韻，留下宛如陽光曬過棉被般的溫暖安心。</span>
+            </li>
+          </ul>
+        `,
+      },
+      fabric: {
+        title: '布料介紹｜會呼吸的天然永續織品',
+        subtitle: '堅持友善環境製程，感受最純粹的柔軟觸感',
+        html: `
+          <p>
+            每一塊布料都經過反覆水洗與織法測試，確保在兼顧耐用度的同時，擁有如雲朵般的蓬鬆親膚感：
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div class="p-3.5 rounded-2xl bg-[#F2E4C9]/70 border border-[#C7B28E]/60 text-center">
+              <div class="text-lg font-medium text-[#1A1A1A] mb-1">100% 有機棉</div>
+              <p class="text-xs text-[#5C5549]">無農藥殘留、無化學螢光劑，敏弱肌與嬰幼兒皆可安心接觸。</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#F2E4C9]/70 border border-[#C7B28E]/60 text-center">
+              <div class="text-lg font-medium text-[#1A1A1A] mb-1">三層紗立體織法</div>
+              <p class="text-xs text-[#5C5549]">空氣感中空結構，兼具極佳吸水性與快速乾燥特性，不易滋生異味。</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#F2E4C9]/70 border border-[#C7B28E]/60 text-center">
+              <div class="text-lg font-medium text-[#1A1A1A] mb-1">海洋友善認證</div>
+              <p class="text-xs text-[#5C5549]">採用低污染環保植物染整工藝，守護海龜賴以生存的蔚藍海洋。</p>
+            </div>
+          </div>
+        `,
+      },
+      brand: {
+        title: '品牌介紹｜龜途 Tur-Home 的初心',
+        subtitle: 'Slow Down, Find Your Way Home — 慢下腳步，回到最自在的歸途',
+        html: `
+          <p>
+            <strong>「龜途」</strong>諧音「歸途」，象徵著無論外在世界如何喧囂忙碌，家永遠是能讓人卸下防備、找回平靜的港灣。
+          </p>
+          <p>
+            海龜背負著自己的家在海洋中從容前行，不疾不徐卻堅定無比。我們希望透過友善環境的織品與溫柔香氛，陪伴每一個在生活旅途中努力的人，在回到家的那一刻，都能感受到被溫柔承接的力量。
+          </p>
+          <div class="p-4 rounded-2xl bg-[#F2E4C9]/80 border-l-4 border-[#9E9683] text-sm text-[#4A443A] italic">
+            「不必追趕時間的浪潮，願你在自己的步調裡，遇見最舒服的日常。」
+          </div>
+        `,
+      },
+    };
+
+    const modalEl = document.getElementById('detailModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalBody = document.getElementById('modalBody');
+    const navButtons = document.querySelectorAll('.modal-nav-btn');
+
+    // 開啟對應區塊的彈窗
+    function openModal(key) {
+      const data = CONTENT_DATA[key];
+      if (!data) return;
+
+      modalTitle.textContent = data.title;
+      modalSubtitle.textContent = data.subtitle;
+      modalBody.innerHTML = data.html;
+
+      // 更新底部切換按鈕的高亮狀態
+      navButtons.forEach((btn) => {
+        if (btn.dataset.tab === key) {
+          btn.classList.add('bg-[#C7B28E]', 'text-white', 'font-medium');
+          btn.classList.remove('bg-[#F2E4C9]', 'text-[#1A1A1A]');
+        } else {
+          btn.classList.remove('bg-[#C7B28E]', 'text-white', 'font-medium');
+          btn.classList.add('bg-[#F2E4C9]', 'text-[#1A1A1A]');
+        }
+      });
+
+      modalEl.classList.add('active');
+      modalEl.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // 關閉彈窗
+    function closeModal() {
+      modalEl.classList.remove('active');
+      modalEl.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    // 點擊彈窗背景遮罩關閉
+    modalEl.addEventListener('click', (e) => {
+      if (e.target === modalEl) {
+        closeModal();
+      }
+    });
+
+    // 鍵盤 ESC 關閉彈窗
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalEl.classList.contains('active')) {
+        closeModal();
+      }
+    });
+
+    // 左上角 Logo 點擊水波紋與提示反饋
+    const brandLogoBtn = document.getElementById('brandLogoBtn');
+    const rippleContainer = document.getElementById('rippleContainer');
+    const toastMessage = document.getElementById('toastMessage');
+    let toastTimer = null;
+
+    brandLogoBtn.addEventListener('click', () => {
+      // 產生水波紋圓圈
+      const ripple = document.createElement('span');
+      ripple.className = 'logo-ripple absolute w-48 h-48 rounded-full border-2 border-[#9E9683]';
+      rippleContainer.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 950);
+
+      // 顯示溫馨提示 Toast
+      toastMessage.classList.remove('opacity-0', 'translate-y-3');
+      toastMessage.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastMessage.classList.add('opacity-0', 'translate-y-3');
+        toastMessage.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    });
+  </script>
+</body>
+</html>
